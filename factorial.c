@@ -1,7 +1,6 @@
 #include <stdio.h>
 
 int main(){
-    printf("Aryan Singh\n");
     int n,i,f;
     f=i=1;
     printf("Enter a Number to Find Factorial: ");
@@ -11,6 +10,6 @@ int main(){
         f*=i;
         i++;
     }
-    printf("The Factorial of %d is : %d\n",n,f);
+    printf("Factorial of %d is : %d\n",n,f);
     return 0;
 }
