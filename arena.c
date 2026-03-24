@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,8 +9,9 @@ typedef struct {
     size_t cap;
 } Arena;
 
-Arena create_arena(size_t cap) {
+Arena arena_create(size_t cap) {
     Arena a;
+
     a.base = malloc(cap);
     a.used = 0;
     a.cap = cap;
@@ -17,16 +19,24 @@ Arena create_arena(size_t cap) {
     return a;
 }
 
-void *alloc_arena(Arena *a, size_t size) {
-    if (a->used * size > a->cap) {
+void *arena_alloc(Arena *a, size_t size) {
+    if (a->used + size > a->cap) {
         return NULL;
     }
     void *ptr = a->base + a->used;
     a->used += size;
+
     return ptr;
 }
 
-void free_arena(Arena *a) { a->used = 0; }
+void arena_reset(Arena *a) { a->used = 0; }
+
+void arena_free(Arena *a) {
+    free(a->base);
+    a->base = NULL;
+    a->used = 0;
+    a->cap = 0;
+}
 
 typedef struct {
     char name[50];
@@ -34,20 +44,28 @@ typedef struct {
 } Person;
 
 int main() {
-    Arena a = create_arena(1024 * 1024);
+    Arena a = arena_create(200);
 
-    Person *p1 = alloc_arena(&a, sizeof(Person));
-    Person *p2 = alloc_arena(&a, sizeof(Person));
+    Person *p1 = arena_alloc(&a, sizeof(Person));
+    Person *p2 = arena_alloc(&a, sizeof(Person));
 
-    strcpy(p1->name, "Aryan");
+    strcpy(p1->name, "Foo");
+    strcpy(p2->name, "Bar");
+
     p1->age = 22;
-
-    strcpy(p2->name, "John");
-    p2->age = 44;
+    p2->age = 40;
 
     printf("%s %d\n", p1->name, p1->age);
     printf("%s %d\n", p2->name, p2->age);
 
-    free_arena(&a);
+    arena_reset(&a);
+
+    Person *p3 = arena_alloc(&a, sizeof(Person));
+    strcpy(p3->name, "Baz");
+    p2->age = 60;
+    printf("%s %d\n", p3->name, p3->age);
+
+    arena_free(&a);
+
     return 0;
 }

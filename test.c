@@ -1,33 +1,36 @@
+#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-typedef struct {
-    char name[50];
-    char grade[5];
-} Student;
+#define SWAP(x, y)                                                             \
+    do {                                                                       \
+        int t = (x);                                                           \
+        (x) = (y);                                                             \
+        (y) = t;                                                               \
+    } while (0)
 
-void print_student(Student *ptr) { printf("%s %s\n", ptr->name, ptr->grade); }
+void BubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 1; j < n - i; j++) {
+            if (arr[j] < arr[j - 1]) {
+                SWAP(arr[j], arr[j - 1]);
+            }
+        }
+    }
+}
 
 int main() {
-    int n = 3;
-    Student *student = malloc(n * sizeof(Student));
-
-    strcpy(student[0].name, "Foo");
-    strcpy(student[0].grade, "A++");
-
-    strcpy(student[1].name, "Bar");
-    strcpy(student[1].grade, "A");
-
-    strcpy(student[2].name, "Baz");
-    strcpy(student[2].grade, "B");
-
-    int i = 0;
-
-    while (i < n) {
-        print_student(&student[i]);
-        i++;
+    int arr[100];
+    int counter = 100;
+    for (int i = 0; i < 100; i++) {
+        arr[i] = counter;
+        counter--;
     }
-
-    free(student);
+    BubbleSort(arr, 100);
+    for (int i = 0; i < 100; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+    int8_t n = 129;
+    printf("%d\n", n);
+    return 0;
 }

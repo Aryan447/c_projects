@@ -1,6 +1,6 @@
 #include <stdio.h>
 
 int main() {
-    printf("hello world\n");
-    return 0;
+    const int x = 42;
+    x = 99;
 }
